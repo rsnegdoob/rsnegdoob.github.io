@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暴露alpha身份_Alpha身份公开策略_信息释放与风险控制指南</title>
+<meta name="description" content="暴露alpha身份之前需要什么准备？系统梳理Alpha身份公开的触发条件、组织授权、信息释放节奏与风险控制，提供可执行清单与常见问题解答。">
+<meta name="keywords" content="暴露alpha身份,Alpha身份公开,身份信息释放,风险控制,组织授权">
+<meta property="og:title" content="暴露alpha身份｜Alpha身份公开策略与风险控制指南">
+<meta property="og:description" content="围绕暴露alpha身份的场景梳理准备条件、授权流程、信息释放节奏与风险控制清单。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/alpha-identity">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "暴露alpha身份",
+  "url": "https://example.com/alpha-identity",
+  "description": "围绕暴露alpha身份的场景梳理准备条件、授权流程、信息释放节奏与风险控制清单。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Alpha身份策略组",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://picsum.photos/seed/alphaidentitylogo/200/200"
+    }
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-dark:#143f5e;
+  --brand-light:#e8f1f7;
+  --accent:#d9822b;
+  --accent-soft:#fdf1e3;
+  --ink:#1c2530;
+  --ink-soft:#4b5a6a;
+  --line:#d6dee6;
+  --bg:#f5f8fb;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,63,94,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.5px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.container{width:min(1160px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--brand-dark);letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#2f8bb8);color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800}
+.nav-toggle{display:none;background:var(--brand-light);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--brand-dark);cursor:pointer}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap}
+.nav a{padding:.45rem .7rem;border-radius:9px;color:var(--ink-soft);font-size:.95rem;font-weight:500;transition:.2s}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff}
+.header-cta{background:var(--accent);color:#fff!important;padding:.5rem 1rem;border-radius:10px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.header-cta:hover{background:#bf6f20;text-decoration:none!important}
+
+/* Hero */
+.hero{background:linear-gradient(150deg,#143f5e 0%,#1f5f8b 48%,#2a7ea8 100%);color:#fff;padding:clamp(2.4rem,6vw,4.6rem) 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-8vw;top:-10vw;width:38vw;height:38vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.75rem,3.4vw,2.9rem);line-height:1.25;margin:0 0 1rem;letter-spacing:.01em}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:.28rem .8rem;border-radius:999px;font-size:.82rem;margin-bottom:1rem;letter-spacing:.06em}
+.hero p{color:#e3eff7;margin:0 0 1.4rem;max-width:46ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.35rem;border-radius:11px;font-weight:700;border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:.2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#bf6f20;text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:1.2rem}
+.hero-card img{border-radius:12px;aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-card dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;margin:.9rem 0 0;font-size:.9rem}
+.hero-card dt{color:#a9cde3}
+.hero-card dd{margin:0;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2rem;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:.85rem 1rem}
+.stat b{display:block;font-size:1.35rem;line-height:1.3}
+.stat span{font-size:.82rem;color:#bfdcf0}
+
+/* Sections */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.35rem,2.2vw,1.95rem);margin:0 0 .6rem;color:var(--brand-dark);line-height:1.35}
+.section-head p{color:var(--ink-soft);margin:0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d2e3}
+.card h3{margin:.1rem 0 .55rem;font-size:1.08rem;color:var(--brand-dark)}
+.card p{margin:0 0 .8rem;color:var(--ink-soft);font-size:.95rem}
+.tag{display:inline-block;background:var(--brand-light);color:var(--brand-dark);border-radius:999px;padding:.15rem .7rem;font-size:.76rem;font-weight:600;margin-bottom:.6rem}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.filter-bar input[type=search]{flex:1 1 240px;min-width:200px;padding:.65rem .9rem;border:1px solid var(--line);border-radius:11px;font-size:.95rem;background:#fff;color:var(--ink)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.86rem;cursor:pointer;color:var(--ink-soft);transition:.18s;font-weight:600}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty-note{display:none;color:var(--ink-soft);font-size:.92rem;padding:.6rem 0}
+
+/* Content split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split img{border-radius:18px;box-shadow:var(--shadow);width:100%}
+.split h2{color:var(--brand-dark);font-size:clamp(1.3rem,2.1vw,1.85rem);margin:0 0 .8rem;line-height:1.35}
+.split p{color:var(--ink-soft)}
+.list-check{list-style:none;padding:0;margin:1rem 0 0}
+.list-check li{position:relative;padding-left:1.7rem;margin-bottom:.55rem;color:var(--ink-soft);font-size:.95rem}
+.list-check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;counter-reset:step}
+.step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);display:inline-block;font-size:.82rem;font-weight:800;color:#fff;background:var(--brand);border-radius:8px;padding:.12rem .5rem;margin-bottom:.6rem}
+.step h3{margin:0 0 .45rem;font-size:1rem;color:var(--brand-dark)}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* Timeline / news */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid #cfe0eb;position:relative}
+.timeline li{position:relative;padding:0 0 1.5rem 1.5rem}
+.timeline li::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px #f0d3b0}
+.timeline time{display:block;font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.timeline h3{margin:.15rem 0 .35rem;font-size:1.02rem;color:var(--brand-dark)}
+.timeline p{margin:0;font-size:.94rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.7rem}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;transition:border-color .2s}
+details.faq[open]{border-color:#a9c8dd}
+details.faq summary{cursor:pointer;font-weight:700;color:var(--brand-dark);padding:.75rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--accent);font-weight:800;transition:transform .2s}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:.1rem 0 .9rem;color:var(--ink-soft);font-size:.94rem}
+
+/* Actions */
+.actions-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.action-btn{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:11px;padding:.55rem 1rem;font-size:.9rem;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:.2s}
+.action-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.action-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#a35f12}
+.action-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark)}
+
+/* Table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-light);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8fbfd}
+
+/* CTA band */
+.cta-band{background:linear-gradient(120deg,#143f5e,#23678f);color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center}
+.cta-band h2{margin:0 0 .5rem;font-size:clamp(1.25rem,2vw,1.7rem)}
+.cta-band p{margin:0;color:#cfe3f0}
+
+/* Footer */
+.site-footer{background:#122836;color:#b8cddc;padding:2.4rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem}
+.site-footer a{color:#b8cddc}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--brand-dark);color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.9rem;opacity:0;pointer-events:none;transition:.28s;z-index:300;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Back to top */
+.to-top{position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:200}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-card{max-width:520px}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:.6rem 4vw 1rem;gap:.2rem;box-shadow:var(--shadow)}
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .5rem}
+  .header-cta{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.65rem}
+  .stats{grid-template-columns:1fr 1fr;gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="暴露alpha身份 首页">
+      <span class="logo-mark" aria-hidden="true">α</span>
+      <span>暴露alpha身份</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单 ☰</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#understand">核心认知</a>
+      <a href="#checklist">公开清单</a>
+      <a href="#roadmap">实施节奏</a>
+      <a href="#news">动态观察</a>
+      <a href="#faq">常见问题</a>
+      <a class="header-cta" href="#contact">预约评估</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">身份公开策略 · 风险控制</span>
+          <h1 id="hero-title">暴露alpha身份之前，先把授权、节奏与沟通边界想清楚</h1>
+          <p>“暴露alpha身份”不是一次性宣告，而是一套可验证、可回退、可解释的信息释放过程。本页围绕暴露alpha身份的触发条件、组织授权、对外话术和风险控制展开，帮助团队在真实场景中做出稳健决策。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#checklist">查看公开清单</a>
+            <a class="btn btn-ghost" href="#roadmap">了解实施节奏</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="https://picsum.photos/seed/alphaidentityhero/900/620" alt="团队成员围绕暴露alpha身份的授权流程与风险控制方案进行讨论" loading="lazy" width="900" height="620">
+          <dl>
+            <dt>适用场景</dt><dd>项目通报 · 组织调整 · 对外合作</dd>
+            <dt>关键前置</dt><dd>授权确认与信息分级</dd>
+            <dt>推荐周期</dt><dd>3–4周分阶段释放</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>阶段释放模型</span></div>
+        <div class="stat"><b>12</b><span>项核对要点</span></div>
+        <div class="stat"><b>72h</b><span>舆情观察窗口</span></div>
+        <div class="stat"><b>3.6</b><span>沟通备选话术</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="understand" aria-labelledby="understand-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Core Concept</span>
+        <h2 id="understand-title">暴露alpha身份意味着什么</h2>
+        <p>暴露alpha身份的核心，是把原本受限知晓的身份信息从内部圈层同步到更广的相关方，同时保证信息准确、节奏可控、后续可追踪。它既涉及事实层面的身份披露，也涉及关系层面的预期管理。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">事实维度</span>
+          <h3>身份信息的准确性</h3>
+          <p>暴露alpha身份的第一步是确认信息本身没有歧义。姓名、角色、职责范围、时间节点，四项要素必须前后一致，避免在公开后被反复修正。</p>
+        </article>
+        <article class="card">
+          <span class="tag">关系维度</span>
+          <h3>相关方预期管理</h3>
+          <p>身份公开会改变合作方的沟通路径。提前说明谁是新的接口人、决策如何流转，能显著降低暴露alpha身份后的沟通摩擦。</p>
+        </article>
+        <article class="card">
+          <span class="tag">合规维度</span>
+          <h3>授权链条完整性</h3>
+          <p>公开动作需要可追溯的授权依据。暴露alpha身份前应留档审批记录，确保每一步释放都对应明确的批准人与适用范围。</p>
+        </article>
+        <article class="card">
+          <span class="tag">节奏维度</span>
+          <h3>分阶段对外释放</h3>
+          <p>把一次性公开拆成内部确认、核心圈层同步、外部温和披露、公开说明四个阶段，让暴露alpha身份的过程有缓冲空间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist" aria-labelledby="checklist-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Checklist &amp; Filter</span>
+        <h2 id="checklist-title">暴露alpha身份前的核对清单，可按类型筛选</h2>
+        <p>以下清单把暴露alpha身份的准备事项分为四类。输入关键词或点击分类标签，快速定位需要优先处理的事项。</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="checkSearch" placeholder="搜索清单，例如：授权、话术、备份" aria-label="搜索核对清单">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="auth">授权合规</button>
+        <button class="chip" data-cat="comm">沟通话术</button>
+        <button class="chip" data-cat="risk">风险控制</button>
+        <button class="chip" data-cat="exec">执行落地</button>
+      </div>
+
+      <div class="cards" id="checklistGrid">
+        <article class="card" data-cat="auth">
+          <span class="tag">授权合规</span>
+          <h3>确认授权文件齐备</h3>
+          <p>逐项核对签署版本、生效日期与适用范围。暴露alpha身份前，确保授权链条能回答“谁批准、批了什么、到什么时候”。</p>
+        </article>
+        <article class="card" data-cat="auth">
+          <span class="tag">授权合规</span>
+          <h3>完成信息分级标注</h3>
+          <p>把拟公开内容分为必公开、可公开、暂不公开三档，避免暴露alpha身份时顺带披露超出范围的信息。</p>
+        </article>
+        <article class="card" data-cat="comm">
+          <span class="tag">沟通话术</span>
+          <h3>准备三段式口径</h3>
+          <p>一句话说明身份变化、一句话说明职责边界、一句话说明后续接口。简洁口径能减少暴露alpha身份后的追问与误读。</p>
+        </article>
+        <article class="card" data-cat="comm">
+          <span class="tag">沟通话术</span>
+          <h3>预设外部提问清单</h3>
+          <p>提前列出合作方最可能关心的问题，逐条给出统一答案，避免不同成员对外表述不一致。</p>
+        </article>
+        <article class="card" data-cat="risk">
+          <span class="tag">风险控制</span>
+          <h3>建立舆情观察窗口</h3>
+          <p>公开后保持七十二小时的观察节奏，记录异常反馈与转载路径，必要时启动补充说明。</p>
+        </article>
+        <article class="card" data-cat="risk">
+          <span class="tag">风险控制</span>
+          <h3>设置纠错与回退机制</h3>
+          <p>明确信息有误时的更正流程和责任人。暴露alpha身份不追求一次到位，而追求发现偏差后可快速修正。</p>
+        </article>
+        <article class="card" data-cat="exec">
+          <span class="tag">执行落地</span>
+          <h3>同步外部接口名单</h3>
+          <p>更新联系人表、沟通群组与文档权限，确保身份变化后信息流不断档。</p>
+        </article>
+        <article class="card" data-cat="exec">
+          <span class="tag">执行落地</span>
+          <h3>完成内部预演</h3>
+          <p>安排一次小范围预演，检验口径是否顺畅、时间是否合理、备用方案是否可用。</p>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的清单条目，请更换关键词或选择“全部”。</p>
+
+      <div class="actions-bar">
+        <button class="action-btn" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="action-btn" id="saveBtn" aria-pressed="false">☆ 收藏本清单</button>
+        <button class="action-btn" id="copyBtn">🔗 复制链接</button>
+        <button class="action-btn" id="shareBtn">📤 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" aria-labelledby="roadmap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Roadmap</span>
+        <h2 id="roadmap-title">暴露alpha身份的四阶段实施节奏</h2>
+        <p>把暴露alpha身份拆为四个阶段，每阶段都有明确目标、产出物与退出标准。节奏感比强度更重要。</p>
+      </div>
+
+      <div class="split" style="margin-bottom:2rem">
+        <div>
+          <h2>阶段设计：从内部确认到公开说明</h2>
+          <p>第一阶段聚焦内部确认，解决信息准确性与授权完整性；第二阶段进入核心圈层同步，收集第一批真实反馈；第三阶段面向外部温和披露，控制信息扩散速度；第四阶段完成公开说明与收尾，形成可复用的暴露alpha身份操作记录。</p>
+          <ul class="list-check">
+            <li>每阶段设定明确的“完成标志”，避免无限期悬置</li>
+            <li>保留一份单一事实来源文档，所有对外口径以它为准</li>
+            <li>关键节点安排一次复盘，记录偏差与改进项</li>
+            <li>对外披露前完成最后一轮授权有效性核对</li>
+          </ul>
+        </div>
+        <img src="https://picsum.photos/seed/alphaidentityroadmap/900/700" alt="暴露alpha身份四阶段路线图，展示内部确认、圈层同步、外部披露与公开说明" loading="lazy" width="900" height="700">
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>内部确认</h3>
+          <p>核对事实、授权与人物角色，形成单一事实来源文档，锁定可公开范围。</p>
+        </div>
+        <div class="step">
+          <h3>圈层同步</h3>
+          <p>向核心相关方小范围同步身份变化，收集反馈并修正口径中的模糊表述。</p>
+        </div>
+        <div class="step">
+          <h3>温和披露</h3>
+          <p>以说明性语言对外释放关键信息，控制传播节奏，避免情绪化放大。</p>
+        </div>
+        <div class="step">
+          <h3>公开说明</h3>
+          <p>完成正式公开说明与收尾归档，形成暴露alpha身份的可复用记录。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Insights</span>
+        <h2 id="news-title">关于暴露alpha身份的近期观察</h2>
+        <p>以下为围绕暴露alpha身份的实践动态与经验记录，供团队在制定方案时参考。</p>
+      </div>
+
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-11-28">2026年11月28日</time>
+          <h3>分阶段释放正在成为主流做法</h3>
+          <p>多家团队反馈，把暴露alpha身份拆成四段释放后，外部追问集中在第二、第三阶段，处理成本明显低于一次性公开。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-19">2026年11月19日</time>
+          <h3>接口人名单常被忽略却最关键</h3>
+          <p>复盘显示，身份公开后的沟通摩擦多数来自接口人未及时更新，而非身份信息本身出错。建议把接口同步列为暴露alpha身份的必选项。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-08">2026年11月8日</time>
+          <h3>统一口径文档的复用价值提升</h3>
+          <p>单一事实来源文档不仅降低误读，也在后续补充说明中节省大量核对时间，成为暴露alpha身份流程中的关键资产。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-30">2026年10月30日</time>
+          <h3>观察窗口期从24小时延长至72小时</h3>
+          <p>实践表明，暴露alpha身份后的信息扩散常出现二次发酵，72小时观察窗口能更完整地捕捉反馈信号。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="compare-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Comparison</span>
+        <h2 id="compare-title">不同暴露范围的差异对照</h2>
+        <p>暴露alpha身份的范围选择直接影响后续沟通成本。下表对比三种常见范围的适用条件与注意事项。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>暴露范围</th><th>适用情形</th><th>主要注意点</th><th>建议节奏</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>内部小幅公开</td><td>职责调整、内部接口变更</td><td>避免信息在部门外溢出</td><td>1周内完成</td></tr>
+            <tr><td>核心圈层同步</td><td>合作方、关键供应商</td><td>统一口径、确认回执</td><td>2周分两批</td></tr>
+            <tr><td>对外公开说明</td><td>组织调整、对外发布</td><td>授权有效性、舆情观察</td><td>3–4周分阶段</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">暴露alpha身份常见问题</h2>
+        <p>点击问题展开答案。以下内容围绕暴露alpha身份的高频疑问整理。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>暴露alpha身份是否必须一次性完成？</summary>
+          <p>不必。分阶段释放更容易控制信息扩散速度，也便于在第一、第二阶段收集反馈后修正口径。只要每阶段授权明确、记录完整，就是合规且稳健的做法。</p>
+        </details>
+        <details class="faq">
+          <summary>授权需要覆盖哪些内容？</summary>
+          <p>至少覆盖身份信息范围、公开对象、时间窗口与责任接口人四项。授权链条越清晰，暴露alpha身份过程中的临时争议就越少。</p>
+        </details>
+        <details class="faq">
+          <summary>公开后发现信息有误怎么办？</summary>
+          <p>启动预设的更正流程：先内部确认偏差事实，再由统一接口人对外补充说明，并同步更新单一事实来源文档。关键是及时、准确、口径一致。</p>
+        </details>
+        <details class="faq">
+          <summary>如何判断舆情观察窗口已经足够？</summary>
+          <p>通常以72小时为基线，观察讨论焦点是否收敛、转载是否降温、是否出现新的追问。若仍有集中质疑，可延长窗口并安排补充说明。</p>
+        </details>
+        <details class="faq">
+          <summary>小团队有没有简化方案？</summary>
+          <p>可以把四阶段压缩为“授权确认—核心同步—公开说明”三步，但授权留档、统一口径和接口人更新三项不能省略，它们决定暴露alpha身份的质量底线。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="contact-title">需要一份面向你团队的暴露alpha身份方案？</h2>
+          <p>留下你的公开范围与时间预期，我们基于四阶段模型给出可执行的准备清单与观察节奏建议。</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:strategy@alpha-identity.example">预约评估</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>暴露alpha身份</h3>
+        <p>专注身份信息公开策略、授权流程与风险控制的内容与实践观察。所有方案均以可验证、可回退、可解释为前提。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#understand">核心认知</a></li>
+          <li><a href="#checklist">公开清单</a></li>
+          <li><a href="#roadmap">实施节奏</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#news">Alpha身份公开动态观察</a></li>
+          <li><a href="#checklist">信息释放与风险控制清单</a></li>
+          <li><a href="#roadmap">授权流程与分阶段披露</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 暴露alpha身份 · 身份信息公开策略参考</span>
+      <span>内容更新：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  // Filter checklist
+  var search = document.getElementById('checkSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#checklistGrid .card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible ? 'none' : 'block';
+  }
+  search.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // Like
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    showToast(liked ? '已标记为有用' : '已取消标记');
+  });
+
+  // Save
+  var saveBtn = document.getElementById('saveBtn');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏清单' : '☆ 收藏本清单';
+    showToast(saved ? '清单已收藏到本地' : '已取消收藏');
+  });
+
+  // Copy link
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Share
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: document.title,
+        text: '暴露alpha身份的公开清单与实施节奏参考',
+        url: location.href
+      }).then(function(){ showToast('分享已完成'); }, function(){ showToast('已取消分享'); });
+    } else {
+      showToast('可复制链接后分享给同事');
+    }
+  });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Active nav highlight
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){
+            var match = a.getAttribute('href') === '#' + en.target.id;
+            if(match) a.setAttribute('aria-current','true');
+            else a.removeAttribute('aria-current');
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
